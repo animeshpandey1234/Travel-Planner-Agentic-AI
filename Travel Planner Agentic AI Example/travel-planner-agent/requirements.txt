@@ -1,0 +1,27 @@
+# ============================================================================
+# requirements.txt — Python dependencies for the Travel Planner AI Agent
+# ============================================================================
+#
+# We deliberately keep this list SHORT. A big lesson of this project is that
+# you do NOT need a giant agent framework (LangChain, LangGraph, CrewAI, etc.)
+# to build a working tool-using agent. The four packages below are enough.
+#
+# Install everything with:
+#     pip install -r requirements.txt
+# ----------------------------------------------------------------------------
+
+# The official Google Gemini SDK. This gives us the LLM + native function
+# calling (the model can ask us to run tools and we feed results back).
+google-generativeai>=0.8.0
+
+# Used by our tools to make HTTP calls to OpenWeather and Tavily.
+# (Only needed when you switch the tools from MOCK mode to REAL API mode.)
+requests>=2.31.0
+
+# Loads API keys from a .env file into environment variables so we never
+# hard-code secrets in the source code.
+python-dotenv>=1.0.0
+
+# Pretty terminal output: colored text, panels, tables, spinners.
+# This is what makes the agent's "thinking out loud" look nice in the console.
+rich>=13.7.0
